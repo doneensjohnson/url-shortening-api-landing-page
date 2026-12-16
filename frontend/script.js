@@ -56,3 +56,14 @@ event.preventDefault();
 // savedLinks.forEach((link) => {
 //   shortenedLinks.innerHTML += ` <p>${link.originalURL} -> ${link.shortURL}</p>`;
 // });
+
+savedLinks.forEach((link) =>{ 
+shortenedLinks.innerHTML += `
+  <p>
+    ${link.shortURL}
+    <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${link.shortURL}')">
+      Copy
+    </button>
+  </p>
+`;
+})
