@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="./style.css" rel="stylesheet">
+  <script src="./script.js" defer></script>
 
   <title>Frontend Mentor | Shortly URL shortening API Challenge</title>
 
@@ -34,7 +35,7 @@
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
       <div class="container">
 
-        <img src="./images/logo.svg" class="me-5">
+        <img src="./images/logo.svg" class="me-5" alt="Shortly Company Logo">
         <ul class="me-auto navbar-nav gap-4">
           <li class="nav"><a href="#" class="text-dark"> Features </a></li>
           <li class="nav"><a href="#" class="text-dark"> Pricing </a></li>
@@ -66,112 +67,119 @@
             class="img-fluid">
     </section>
 
-    <section class="container my-5" id="shorten-section">
-      <form id="shortenForm">
-        <div class="row">
-          <div class="col-9">
-            <input type="text" id="enterURL" class="form-control" placeholder="Shorten a link here...">
-          </div>
+    <section id="gray-background">
+      <section class="container my-5" id="shorten-section">
+        <form id="shortenForm">
+          <div class="row">
+            <div class="col-9">
+              <label for="enterURL" class="visually-hidden">Enter a valid URL to shorten, such as
+                "example@url.com"</label>
+              <input type="text" id="enterURL" class="form-control" placeholder="Shorten a link here..." required>
+              <!-- <div class="invalid-url"><small id="errorMessage" class="text-danger">Please enter a valid url, such as example@website.com</small></div> -->
+            </div>
 
-          <div class="col-3">
-            <button type="submit" class="btn text-white rounded-pill w-75" id="btn-custom"> Shorten It!</button>
-      </form>
-      </div>
-    </section>
-
-    <section class="container my-5 text-center">
-      <h3>Advanced Statistics</h3>
-      <p>Track how your links are performing across the web with <br>
-        with our advanced statistics dashboard.</p>
-    </section>
-
-    <section class="container my-5">
-      <div class="row g-3">
-
-        <div class="col-md-4">
-          <div class="card h-100 p-3">
-          <img src="./images/icon-brand-recognition.svg" alt="Brand Recognition Icon">
-          <h3>Brand Recognition </h3>
-          <p>
-            Boost your brand recognition with <br> each click. Generic
-            links don’t mean a <br>thing. Branded links help instil <br>confidence in your
-            content.
-          </p>
-          </div>
+            <div class="col-3">
+              <button type="submit" class="btn text-white rounded-pill" id="btn-custom"> Shorten It!</button>
+        </form>
         </div>
+      </section>
 
-        <div class="col-md-4">
-          <div class="card h-100 p-3">
-          <img src="./images/icon-detailed-records.svg" alt="Detailed Records Icon">
-          <h3>Detailed Records</h3>
-          <p>
-            Gain insights into who is clicking your <br>links.
-            Knowing when and where <br> people engage with your content <br> helps inform
-            better decisions.
-          </p>
+      <section class="container my-4" id="shortenedLinks"></section>
+
+      <section class="container text-center">
+        <h3>Advanced Statistics</h3>
+        <p>Track how your links are performing across the web with <br>
+          with our advanced statistics dashboard.</p>
+      </section>
+
+      <section class="container my-5">
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <div class="card h-100 p-3">
+              <img src="./images/icon-brand-recognition.svg" alt="Brand Recognition Icon">
+              <h3>Brand Recognition </h3>
+              <p>
+                Boost your brand recognition with <br> each click. Generic
+                links don’t mean a <br>thing. Branded links help instil <br>confidence in your
+                content.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div class="col-md-4 h-100 card p-3 w-25">
-          <div class="h-100">
-          <img src="./images/icon-fully-customizable.svg" alt="Fully Customizable Icon">
-          <p>
-          <h3>Fully Customizable</h3> Improve brand awareness and <br> content
-          discoverability through <br> customizable links, supercharging <br>audience
-          engagement.
-          </p>
+          <div class="col-md-4">
+            <div class="card h-100 p-3">
+              <img src="./images/icon-detailed-records.svg" alt="Detailed Records Icon">
+              <h3>Detailed Records</h3>
+              <p>
+                Gain insights into who is clicking your <br>links.
+                Knowing when and where <br> people engage with your content <br> helps inform
+                better decisions.
+              </p>
+            </div>
           </div>
-        </div>
-    </section>
 
-    <!-- <section class="social"></section> -->
-    <section class="text-center text-white my-5 p-5" id="boost">
-      <h2> Boost your links today </h2>
-      <a href="#" class="text-white btn rounded-pill" id="btn-custom">Get Started</a>
+          <div class="col-md-4 h-100 card p-3">
+            <div class="h-100">
+              <img src="./images/icon-fully-customizable.svg" alt="Fully Customizable Icon">
+              <p>
+              <h3>Fully Customizable</h3> Improve brand awareness and <br> content
+              discoverability through <br> customizable links, supercharging <br>audience
+              engagement.
+              </p>
+            </div>
+          </div>
+      </section>
+
+      <!-- <section class="social"></section> -->
+      <section class="text-center text-white my-5 p-5" id="boost">
+        <h2> Boost your links today </h2>
+        <a href="#" class="text-white btn rounded-pill" id="btn-custom">Get Started</a>
 
 
 
-      <section class="text-white p-5 row" id="social">
-        <!-- <div class="row"> -->
-        <!-- <div class="container"> -->
+        <section class="text-white p-5 row" id="social">
+          <!-- <div class="row"> -->
+          <!-- <div class="container"> -->
           <h3 class="col-md-3">Shortly</h3>
-       <!-- </div> -->
+          <!-- </div> -->
 
-        <div class="col-md-2 text-start">
-          <ul class="list-unstyled">
-            <li> <strong>Features</strong></li>
-            <li> Link Shortening </li>
-            <li> Branded Links </li>
-            <li> Analytics </li>
-          </ul>
-        </div>
+          <div class="col-md-2 text-start">
+            <ul class="list-unstyled">
+              <li> <strong>Features</strong></li>
+              <li> Link Shortening </li>
+              <li> Branded Links </li>
+              <li> Analytics </li>
+            </ul>
+          </div>
 
-        <div class="col-md-2 text-start">
-          <ul class="list-unstyled">
-            <li><strong>Resources</strong></li>
-            <li>Blog</li>
-            <li>Developers</li>
-            <li>Support</li>
-          </ul>
-        </div>
+          <div class="col-md-2 text-start">
+            <ul class="list-unstyled">
+              <li><strong>Resources</strong></li>
+              <li>Blog</li>
+              <li>Developers</li>
+              <li>Support</li>
+            </ul>
+          </div>
 
-        <div class="col-md-2 text-start">
-          <ul class="list-unstyled">
-            <li><strong>Company</strong></li>
-            <li>About Our Team</li>
-            <li>Careers</li>
-            <li>Contact</li>
-          </ul>
-        </div>
+          <div class="col-md-2 text-start">
+            <ul class="list-unstyled">
+              <li><strong>Company</strong></li>
+              <li>About Our Team</li>
+              <li>Careers</li>
+              <li>Contact</li>
+            </ul>
+          </div>
 
-        <div class="col-md-3">
-          <img src="./images/icon-facebook.svg">
-          <img src="./images/icon-twitter.svg">
-          <img src="./images/icon-pinterest.svg">
-          <img src="./images/icon-instagram.svg">
-        </div>
+          <div class="col-md-3">
+            <img src="./images/icon-facebook.svg" alt="Facebook Icon">
+            <img src="./images/icon-twitter.svg" alt="Twitter Icon">
+            <img src="./images/icon-pinterest.svg" alt="Pinterest Icon">
+            <img src="./images/icon-instagram.svg" alt="Instagram Icon">
+          </div>
 
-        </div>
+          </div>
+        </section>
       </section>
   </main>
 
