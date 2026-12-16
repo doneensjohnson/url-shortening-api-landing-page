@@ -1,52 +1,86 @@
+// Capture the saved links in localStorage
 let savedLinks = JSON.parse(localStorage.getItem("savedLinks")) || [];
 
+// Grab HTML Elements
 const shortenForm = document.getElementById("shortenForm");
 const enterURL = document.getElementById("enterURL");
 const errorMessage = document.getElementById("errorMessage");
+const shortenedLinks = document.getElementById("shortenedLinks");
 
+// Display saved links
+function displayLinks() {
+    shortenedLinks.innerHTML = "";
 
-shortenForm.addEventListener ("submit", function (event){
-event.preventDefault();
+    savedLinks.forEach((link) => {
+        shortenedLinks.innerHTML += `
+<p>Original: ${link.originalURL} </p>
+  <p>
+    Shortened: ${link.shortURL} 
+    <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${link.shortURL}')">
+      Copy
+    </button>
+  </p>
+`;
+    });
+}
 
-  const userURL = enterURL.value.trim();
+// Display Links
+displayLinks();
 
-  if (userURL === "") {
-    errorMessage.textContent = "Please enter a URL.";
-    return;
-  }
+// Submit Form
+shortenForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  //   if (enterURL.ariaValueMax.trim() === "") {
-  //     errorMessage.textContent = "Please enter a valid URL.";
-  //     enterURL.classList.add("is-invalid");
-  //     return;
-  //   }
+    const userURL = enterURL.value.trim();
 
-  try {
-    // const url = new URL(userURL);
-    const url = new URL(`https://${userURL}`);
-
-    // if (url.protocol !== "https:" && url.protocol !== "http:") {
-    //   throw new Error("Invalid URL");
-    // }
-
-    if (!url.hostname.includes(".")) {
-      throw new Error("Invalid URL");
+    //   Alert for User Input Errors
+    if (userURL === "") {
+        errorMessage.textContent = "Please enter a URL.";
+        return;
     }
 
-    errorMessage.textContent = "";
-    console.log("Valid URL:", url.href);
+    // Try/Catch URL Checks
+    try {
+        // const url = new URL(userURL);
+        const url = new URL(
+            userURL.startsWith("http") ? userURL : `https://${userURL}`,
+        );
 
-    // enterURL.classList.remove("is-invalid");
+        // if (url.protocol !== "https:" && url.protocol !== "http:") {
+        //   throw new Error("Invalid URL");
+        // }
 
-    // console.log("Valid URL: ", userURL);
+        if (!url.hostname.includes(".")) {
+            throw new Error("Invalid URL");
+        }
 
-  } catch (error) {
-    errorMessage.textContent = "Please enter a valid URL.";
-    // enterURL.classList.add("is-invalid");
-  }
+        errorMessage.textContent = "";
+        console.log("Valid URL:", url.href);
 
+        // enterURL.classList.remove("is-invalid");
+
+        // console.log("Valid URL: ", userURL);
+    } catch (error) {
+        errorMessage.textContent = "Please enter a valid URL.";
+        // enterURL.classList.add("is-invalid");
+        return;
+    }
+
+    //   savedLinks.push({
+    //   originalURL: userURL,
+    //   shortURL: shortURL,
 });
-  
+
+// localStorage.setItem("savedLinks", JSON.stringify(savedLinks));
+// });
+displayLinks();
+
+//   if (enterURL.ariaValueMax.trim() === "") {
+//     errorMessage.textContent = "Please enter a valid URL.";
+//     enterURL.classList.add("is-invalid");
+//     return;
+//   }
+
 // savedLinks.push({
 //   originalURL: userURL,
 //   shortURL: shortURL,
@@ -57,13 +91,6 @@ event.preventDefault();
 //   shortenedLinks.innerHTML += ` <p>${link.originalURL} -> ${link.shortURL}</p>`;
 // });
 
-savedLinks.forEach((link) =>{ 
-shortenedLinks.innerHTML += `
-  <p>
-    ${link.shortURL}
-    <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${link.shortURL}')">
-      Copy
-    </button>
-  </p>
-`;
-})
+// shortenForm.addEventListener("submit", function (event) {
+//     event.preventDefault();
+// });
