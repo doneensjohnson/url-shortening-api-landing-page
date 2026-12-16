@@ -40,9 +40,10 @@ shortenForm.addEventListener("submit", function (event) {
     }
 
     // Try/Catch URL Checks
+    let url;
     try {
         // const url = new URL(userURL);
-        const url = new URL(
+        url = new URL(
             userURL.startsWith("http") ? userURL : `https://${userURL}`,
         );
 
@@ -65,15 +66,44 @@ shortenForm.addEventListener("submit", function (event) {
         // enterURL.classList.add("is-invalid");
         return;
     }
+    fetch("/api/bitly", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ longURL: url.href })
+})
+.then(response => {
+  if (!response.ok) {
+    throw new Error("Unable to shorten URL");
+  }
 
-    //   savedLinks.push({
-    //   originalURL: userURL,
-    //   shortURL: shortURL,
+  return response.json();
+})
+// .then(data => {
+//   console.log("Shortened URL:", data.shortURL);
+// })
+.then(data => {
+  savedLinks.push({
+    originalURL: url.href,
+    shortURL: data.shortURL
+  });
+
+  localStorage.setItem("savedLinks", JSON.stringify(savedLinks));
+displayLinks();
+enterURL.value ="";
+})
+.catch(error => {
+  errorMessage.textContent = error.message;
+});
+
+//     //   savedLinks.push({
+//     //   originalURL: userURL,
+//     //   shortURL: shortURL,
 });
 
 // localStorage.setItem("savedLinks", JSON.stringify(savedLinks));
 // });
-displayLinks();
 
 //   if (enterURL.ariaValueMax.trim() === "") {
 //     errorMessage.textContent = "Please enter a valid URL.";
