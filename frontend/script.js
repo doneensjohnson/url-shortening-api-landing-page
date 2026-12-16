@@ -4,14 +4,14 @@ const shortenForm = document.getElementById("shortenForm");
 const enterURL = document.getElementById("enterURL");
 const errorMessage = document.getElementById("errorMessage");
 
-shortenForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+
+shortenForm.addEventListener ("submit", function (event){
+event.preventDefault();
 
   const userURL = enterURL.value.trim();
 
   if (userURL === "") {
-    errorMessage.textContent = "Please enter a valid URL.";
-    enterURL.classList.add("is-invalid");
+    errorMessage.textContent = "Please enter a URL.";
     return;
   }
 
@@ -22,28 +22,37 @@ shortenForm.addEventListener("submit", function (event) {
   //   }
 
   try {
-    const url = new URL(userURL);
+    // const url = new URL(userURL);
+    const url = new URL(`https://${userURL}`);
 
-    if (!url.site.includes(".")) {
+    // if (url.protocol !== "https:" && url.protocol !== "http:") {
+    //   throw new Error("Invalid URL");
+    // }
+
+    if (!url.hostname.includes(".")) {
       throw new Error("Invalid URL");
     }
 
     errorMessage.textContent = "";
-    enterURL.classList.remove("is-invalid");
+    console.log("Valid URL:", url.href);
 
-    console.log(userURL);
-  } catch {
+    // enterURL.classList.remove("is-invalid");
+
+    // console.log("Valid URL: ", userURL);
+
+  } catch (error) {
     errorMessage.textContent = "Please enter a valid URL.";
-    enterURL.classList.add("is-invalid");
+    // enterURL.classList.add("is-invalid");
   }
-});
 
-savedLinks.push({
-  originalURL: userURL,
-  shortURL: shortURL,
 });
-localStorage.setItem("savedLinks", JSON.stringify(savedLinks));
+  
+// savedLinks.push({
+//   originalURL: userURL,
+//   shortURL: shortURL,
+// });
+// localStorage.setItem("savedLinks", JSON.stringify(savedLinks));
 
-savedLinks.forEach((link) => {
-  shortenedLinks.innerHTML += ` <p>${link.originalURL} -> ${link.shortURL}</p>`;
-});
+// savedLinks.forEach((link) => {
+//   shortenedLinks.innerHTML += ` <p>${link.originalURL} -> ${link.shortURL}</p>`;
+// });
