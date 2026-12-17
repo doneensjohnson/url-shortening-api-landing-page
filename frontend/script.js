@@ -16,11 +16,12 @@ function displayLinks() {
 <p>Original: ${link.originalURL} </p>
   <p>
     Shortened: ${link.shortURL} 
-    <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${link.shortURL}')">
+    <button class="btn btn-sm btn-warning rounded-pill" onclick="navigator.clipboard.writeText('${link.shortURL}')">
       Copy
     </button>
+    <hr class="border border-primary border-2 opacity-100">
   </p>
-`;
+`;     
     });
 }
 
